@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Panel de Control</h2>
+<p>Bienvenido, <strong>{{ user.username }}</strong></p>
+
+{% if is_admin %}
+<div class="card" style="border-left: 5px solid #dc2626;">
+    <span class="badge badge-admin">Rol: Administrador</span>
+    <h3>Administración del Sistema</h3>
+    <p>Control total de la base de datos, asignación de grupos y usuarios.</p>
+    <a href="/admin/" class="btn" style="background:#dc2626;" target="_blank">Abrir Django Admin</a>
+</div>
+{% endif %}
+
+{% if is_gestor %}
+<div class="card" style="border-left: 5px solid #2563eb;">
+    <span class="badge badge-gestor">Rol: Gestor (Instructor)</span>
+    <h3>Gestión de Cursos y Evaluaciones</h3>
+    <p>Carga material de estudio y gestiona las notas de los estudiantes asignados.</p>
+</div>
+{% endif %}
+
+{% if is_usuario %}
+<div class="card" style="border-left: 5px solid #16a34a;">
+    <span class="badge badge-user">Rol: Usuario (Estudiante)</span>
+    <h3>Mis Cursos Inscritos</h3>
+    <p>Accede a tus clases, material descargable y actividades pendientes.</p>
+</div>
+{% endif %}
+{% endblock %}
