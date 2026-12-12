@@ -1,9 +1,22 @@
+# Entornos virtuales y caché de Python
+venv/
 *.pyc
 __pycache__/
+
+# Bases de datos locales
 *.sqlite3
 db.sqlite3-journal
+
+# Archivos de medios, estáticos y variables de entorno
 media/
 staticfiles/
 .env
-venv/
+
+# Dependencias y compilación del Frontend (Node / Vite)
+node_modules/
+dist/
+.vite/
+
+# Archivos del sistema operativo
 .DS_Store
+Thumbs.db
